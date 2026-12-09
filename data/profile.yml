@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 source:
-  last_updated: "2026-02-14"
+  last_updated: "2026-12-09"
 
 person:
   given_name: "Enrico"
@@ -127,15 +127,15 @@ research_groups:
 
 metrics:
   peer_reviewed_articles:
-    value: 100
+    value: 110
     qualifier: "over"
     source: "Scopus"
-    as_of: "2026-02"
+    as_of: "2026-12"
   coauthors:
-    value: 250
+    value: 750
     qualifier: "over"
     source: "Scopus"
-    as_of: "2026-02"
+    as_of: "2026-12"
   osf_public_projects:
     value: 15
     qualifier: "exact_as_declared"
@@ -156,13 +156,15 @@ supervision:
   - id: "supervision-bachelor-primary"
     category: "primary_supervisor"
     level: "bachelor"
-    count: 16
+    count: 22
+    qualifier: "at_least"
     institution_original: "Università di Padova"
     source_page: 13
   - id: "supervision-master-primary"
     category: "primary_supervisor"
     level: "master_degree"
-    count: 8
+    count: 10
+    qualifier: "at_least"
     institution_original: "Università di Padova"
     source_page: 13
   - id: "supervision-phd-co"

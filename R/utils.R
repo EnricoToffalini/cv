@@ -128,6 +128,7 @@ format_person_list <- function(people, bold_name = TRUE) {
   }
   if (!length(people)) return("")
   if (length(people) == 1L) return(people)
+  if (identical(people[[length(people)]], "…")) return(paste(people, collapse = ", "))
   if (length(people) == 2L) return(paste(people, collapse = " & "))
   paste0(paste(people[-length(people)], collapse = ", "), ", & ", people[[length(people)]])
 }

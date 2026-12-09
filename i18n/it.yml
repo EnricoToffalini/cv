@@ -30,6 +30,7 @@ teaching_summary: "{records} insegnamenti o moduli strutturati, per {hours} ore 
 supervision_summary: "Supervisione e tutoring: {records} categorie strutturate; la somma dei conteggi dichiarati è {people} e può includere sovrapposizioni."
 reviewing_summary: "Referaggio ad hoc per {journals} riviste."
 teaching_academic_years: "{years} anni accademici"
+teaching_since: "dal {year}"
 count: "Conteggio"
 team_member: "Membro del gruppo di ricerca"
 metric_over: "oltre {value}"

@@ -223,8 +223,10 @@ render_teaching <- function(cv, data, mode) {
       program <- localized_value(row, "program", cv$lang)
       academic_years <- strsplit(row_text(row, "academic_years"), ";", fixed = TRUE)[[1]]
       academic_years <- trimws(academic_years[nzchar(trimws(academic_years))])
+      ongoing <- any(endsWith(academic_years, "+"))
+      academic_years <- sub("[+]$", "", academic_years)
       n_years <- length(academic_years)
-      date <- if (n_years > 1L) paste0(substr(academic_years[1], 1L, 4L), "–", substr(academic_years[n_years], 1L, 4L)) else academic_years
+      date <- if (ongoing) t_cv(cv$translations, cv$lang, "teaching_since", year = academic_years[1]) else if (n_years > 1L) paste0(substr(academic_years[1], 1L, 4L), "–", substr(academic_years[n_years], 1L, 4L)) else academic_years
       hours <- if (nzchar(row_text(row, "hours_per_year"))) paste0(row_text(row, "hours_per_year"), " ", t_cv(cv$translations, cv$lang, if (n_years > 1L) "hours_per_year" else "hours")) else ""
       duration <- if (n_years > 1L) t_cv(cv$translations, cv$lang, "teaching_academic_years", years = n_years) else ""
       if (nzchar(hours) && nzchar(duration)) hours <- paste0(hours, " (", duration, ")") else hours <- paste(nonempty(hours, duration), collapse = "")
