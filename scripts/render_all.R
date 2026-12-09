@@ -9,5 +9,4 @@ for (lang in c("it", "en")) {
   for (level in c("full", "short")) render_variant(lang, level, targets)
 }
 if ("html" %in% targets) assemble_static_site()
-if ("pdf" %in% targets) export_to_website()
 message("Generated all requested CV variants in dist/html and dist/pdf.")

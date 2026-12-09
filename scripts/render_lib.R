@@ -84,28 +84,6 @@ assemble_static_site <- function(root = ".") {
   invisible(TRUE)
 }
 
-# Copy the full English PDF into the personal website (Quarto project with
-# output-dir docs): source assets/ for future renders, docs/assets/ so that a
-# commit+push publishes it without re-rendering the website.
-export_to_website <- function(root = ".", site_dir = "C:/enricotoffalini.github.io") {
-  pdf <- file.path(root, "dist", "pdf", "cv-en-full.pdf")
-  if (!dir.exists(site_dir)) {
-    warning("ALERT: website folder not found (", site_dir, "): CV PDF not exported there.", call. = FALSE, immediate. = TRUE)
-    return(invisible(FALSE))
-  }
-  if (!file.exists(pdf)) {
-    warning("ALERT: ", pdf, " is missing: CV PDF not exported to the website.", call. = FALSE, immediate. = TRUE)
-    return(invisible(FALSE))
-  }
-  targets <- file.path(site_dir, c("assets", "docs/assets"), "ToffaliniCV.pdf")
-  for (target in targets) {
-    dir.create(dirname(target), recursive = TRUE, showWarnings = FALSE)
-    if (!file.copy(pdf, target, overwrite = TRUE)) stop("Cannot copy CV PDF to ", target, call. = FALSE)
-    message("Copied cv-en-full.pdf -> ", target)
-  }
-  invisible(TRUE)
-}
-
 parse_cli_args <- function(args) {
   result <- list()
   i <- 1L
