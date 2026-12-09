@@ -185,7 +185,7 @@ render_publications <- function(cv, data, mode) {
       if (!is_latex_cv()) return(md_div(publication, "publication"))
       paste0(
         "::: {.cv-publication}\n",
-        "::: {.cv-pub-number}\n", index, "\n:::\n\n",
+        "::: {.cv-pub-number}\n", nrow(subset) - index + 1, "\n:::\n\n",
         "::: {.cv-pub-text}\n", publication, "\n:::\n",
         ":::\n"
       )
